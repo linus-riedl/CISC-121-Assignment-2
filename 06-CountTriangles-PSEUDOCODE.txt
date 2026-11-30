@@ -1,0 +1,17 @@
+FUNCTION solution(A):
+    LET ordered = sort(A) # sort input from least to greatest
+    LET n = LENGTH(ordered) # or length of A, they are equal
+    LET count = 0 # initialize counter
+
+    for r in 2...n-1: # loop through the integers {2,3,4,...,n-1}
+        LET p=0
+        LET q=R-1
+        WHILE p<q: # while p<q<r, there is a chance of a valid triangle (it is already known that q<r because q=r-1 and q only decreases in the loop)
+            IF ordered[p]+ordered[q]>ordered[r]:
+                # then this is a valid triangle. also, every index past P until Q is also valid, so update counter to add q-p valid triangles
+                count+=q-p
+                q-=1 # substract from q and loop again if necessary
+            ELSE:
+                p+=1 # increment P and check again if necessary
+
+    RETURN count
