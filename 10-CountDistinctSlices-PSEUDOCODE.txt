@@ -1,0 +1,17 @@
+FUNCTION solution(M,A):
+    LET n=len(A)
+    LET front=0 # use caterpillar method, front begins at 0
+    LET distincts=0 # counter
+    LET seen = set() # empty set to track distinct elements
+
+    FOR back in {0,1,2,...,n-1}:
+        WHILE front<n AND A[front] IS NOT IN seen: # the front is distinct
+            ADD A[front] TO seen # update the set
+            ADD 1 to front # move the caterpillar up
+        # anything between front and back is distinct
+        ADD front-back TO distincts
+
+        IF distincts>1 000 000 000 RETURN 1 000 000 000 # problem asked to check this
+
+        REMOVE A[back] FROM seen # because the back moves up next iteration, this element not longer needs to be checked
+    RETURN distincts # return amount of distinct slices

@@ -1,0 +1,25 @@
+FUNCTION solution(A,B,C):
+    LET n = LENGTH(A) # B would work too
+    LET m = LENGTH(C)
+
+    # set starting binary search conditions
+    LET low = 1 # need at least one nail
+    LET high = m+1 # m + 1 would be the impossible case where we return -1
+
+    WHILE low<high:
+        LET mid=(low+high)//2 # this will represent nail number
+        pre = PREFIX_SUM(length=2m+1, array=C, end=mid) # make a prefix sum representing the number of nails placed before and at each position from 0 to 2m+1 - the highest possible position stated in the problem
+        LET enough_nails = True # initialize a flag
+
+        FOR k in {0,1,2,...,n-1}:
+            IF pre[B[K]]-pre[A[K]-1] EQUALS 0: # if no nails are within the plank
+                enough_nails = False # this amount of nails cannot solve the problem
+                BREAK
+        IF enough_nails is TRUE:
+            high=mid # this is at least enough nails for all planks to be nailed
+        ELSE:
+            low=mid+1
+    IF low<=m:
+        RETURN low # if solution is under the total amount of nails provided, return it
+    ELSE:
+        RETURN -1 # no solution

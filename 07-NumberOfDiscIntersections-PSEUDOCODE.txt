@@ -1,0 +1,24 @@
+FUNCTION solution(A):
+    LET n = LENGTH(A)
+    # initialize empty arrays to track starts and ends of discs
+    LET starts = []
+    LET ends = []
+
+    FOR i IN {0,1,2,...,n-1}:
+        starts.append(i-A[i]) # subtract radius from disc center to get the start
+        ends.append(i+A[i]) # same concept, but add radius
+
+    # sort each array
+    SORT starts
+    SORT ends
+
+    LET count=0
+    LET k=0
+
+    FOR j IN {0,1,2,...,n-1}:
+        WHILE ends[k]<starts[j]: # they don't intersect
+            ADD 1 to k
+        ADD j-k to count # subtract k: it was tracking non-intersections
+
+        IF count > 10 000 000 RETURN -1
+    RETURN count # return total number of intersections

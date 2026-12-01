@@ -1,0 +1,22 @@
+FUNCTION solution (K,M,A):
+    LET low = MAX(A) # lowest possible sum is the highest element on its own
+    LET high = SUM(A) # highest possible sum is all elements in one block
+
+    # binary search for lowest amount of blocks
+    WHILE low<high:
+        LET mid=(low+high)//2
+        LET blocks=1
+        LET current_block_sum=0
+
+        FOR x IN A: # loop through each value
+            IF current_block_sum+x > mid: # check if adding this block passes the mid that we are testing
+                blocks+=1 # if it doesn't pass, move to next block
+                current_block_sum=x # start at x on the next block
+            ELSE:
+                ADD x TO current_block_sum
+        # binary search conditions
+        IF blocks<=k:
+            high=mid
+        ELSE:
+            low=mid+1
+    RETURN low # lowest possible sum
